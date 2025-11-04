@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slime Soccer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+            color: white;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        #gameCanvas {
+            border: 5px solid white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(180deg, #87ceeb 0%, #98d8e8 50%, #7cb342 50%, #558b2f 100%);
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-between;
+            width: 800px;
+            margin-bottom: 10px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .player-score {
+            padding: 10px 30px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .controls {
+            margin-top: 20px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            max-width: 800px;
+        }
+
+        .controls p {
+            margin: 5px 0;
+        }
+
+        .game-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 48px;
+            font-weight: bold;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+            display: none;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <h1>Slime Soccer</h1>
+
+    <div class="score-board">
+        <div class="player-score">
+            Player 1: <span id="score1">0</span>
+        </div>
+        <div class="player-score">
+            Player 2: <span id="score2">0</span>
+        </div>
+    </div>
+
+    <canvas id="gameCanvas" width="800" height="400"></canvas>
+
+    <div class="controls">
+        <p><strong>Player 1 (Blue):</strong> A/D to move, W to jump</p>
+        <p><strong>Player 2 (Red):</strong> Arrow Left/Right to move, Arrow Up to jump</p>
+        <p><strong>Press SPACE to start/restart</strong></p>
+    </div>
+
+    <div id="gameMessage" class="game-message"></div>
+
+    <script src="game.js"></script>
+</body>
+</html>
